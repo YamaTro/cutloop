@@ -28,6 +28,7 @@ CutLoop helps school makerspaces, robotics teams, community woodshops, and small
 4. **Persistent Offcut Ledger (`localStorage`) & Commit Workflow**
    - Stored under versioned key `cutloop_state_v1` with schema validation and safe fallback reset if corrupted.
    - **Commit Cut to Ledger** deducts consumed scraps, catalogs newly generated salvageable remnants (≥200×200 mm by default) with auto-incremented IDs, and logs audited savings.
+   - *Post-commit preview behavior:* Committing only records remnants left by the committed layout (tightly packed runs — such as the Save-a-Sheet trimmed Robotics Cart at 83–99% fill — legitimately leave 0 remnants ≥200×200 mm). Immediately after commit, Cut Planner re-solves the active job against the updated ledger as a fresh *uncommitted preview* for a hypothetical next run, so any emerald preview IDs shown afterward belong to that new preview until committed.
    - Includes manual add/remove, proportional mini-thumbnails, printable **Scrap Labels (SVG)**, JSON backup/restore, and **Reset to Demo State**.
 
 5. **Multi-Job Workshop Simulator**
@@ -55,7 +56,7 @@ npm install
 # Start local dev server
 npm run dev
 
-# Run the Vitest geometry, packing, advisor, simulator & state test suite (58 tests)
+# Run the Vitest geometry, packing, advisor, simulator & state test suite (61 tests)
 npm test
 
 # Type-check and build production bundle to dist/
